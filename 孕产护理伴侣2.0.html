@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>孕产居家护理伴侣 | 孕期产后全程守护</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #f7f9fc;
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+            padding: 20px 16px 48px;
+            color: #1e2a3e;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .card-header {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #2c5f8a;
+            border-left: 5px solid #e78c8c;
+            padding-left: 14px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .badge {
+            background: #f0eef9;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 40px;
+            color: #5a6e7c;
+            font-weight: normal;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eef2f5;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            color: #2c5f8a;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e9edf2;
+            margin: 18px 0;
+        }
+
+        /* 选择栏 */
+        .mode-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .mode-btn {
+            flex: 1;
+            text-align: center;
+            background: white;
+            border: 1px solid #cddae9;
+            border-radius: 60px;
+            padding: 12px 0;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #4b6b87;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .mode-btn.active {
+            background: #2c5f8a;
+            border-color: #2c5f8a;
+            color: white;
+            box-shadow: 0 4px 8px rgba(44,95,138,0.2);
+        }
+        .input-row {
+            background: #ffffffdd;
+            border-radius: 60px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .input-row label {
+            font-weight: 500;
+            color: #2c5f8a;
+        }
+        .input-row input {
+            border: 1px solid #cbdbe0;
+            border-radius: 40px;
+            padding: 10px 16px;
+            width: 120px;
+            font-size: 1rem;
+            text-align: center;
+            background: #fefefe;
+        }
+        .highlight {
+            background: #fef3e2;
+            border-left: 4px solid #f4b942;
+            padding: 12px;
+            border-radius: 16px;
+            margin: 12px 0;
+        }
+        .alert-box {
+            background: #fff1f0;
+            border-left: 5px solid #e1635c;
+            padding: 14px;
+            border-radius: 20px;
+            margin-top: 12px;
+        }
+        .alert-level {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .level-red { color: #c7362b; }
+        .level-orange { color: #e67e22; }
+        .level-yellow { color: #e9b35f; }
+        button {
+            background: #2c5f8a;
+            border: none;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .btn-outline {
+            background: white;
+            border: 1px solid #2c5f8a;
+            color: #2c5f8a;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .record-item {
+            background: #f8fafc;
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 8px;
+        }
+        .search-box {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 60px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            font-size: 0.95rem;
+        }
+        .question-option {
+            margin: 10px 0;
+        }
+        hr {
+            margin: 10px 0;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .footer-note {
+            font-size: 0.7rem;
+            color: #8a9bb0;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2 style="font-size: 1.8rem; margin-bottom: 8px;">🤰🏻孕产居家护理伴侣</h2>
+    <p style="color: #5f7f9e; margin-bottom: 20px;">依据国内权威指南 · 个性护理方案</p>
+
+    <!-- 模式切换 -->
+    <div class="mode-selector">
+        <div id="modePregnancy" class="mode-btn active">🤱 孕期护理</div>
+        <div id="ModePostpartum" class="mode-btn">👩‍🍼 产后护理</div>
+    </div>
+
+    <!-- 周数/天数输入 -->
+    <div class="input-row">
+        <label id="weekDayLabel">📅 当前孕周：</label>
+        <input type="number" id="weekOrDayInput" value="28" step="1" min="1" max="42">
+        <span id="unitText">周</span>
+        <button id="refreshBtn">🔄 生成今日方案</button>
+    </div>
+
+    <!-- 快速查询区 -->
+    <div class="card">
+        <div class="card-header">🔍 常见问题快速查询</div>
+        <input type="text" id="quickSearchInput" class="search-box" placeholder="例如：胎动减少、涨奶、产后情绪、水肿..." autocomplete="off">
+        <div id="searchResult" class="highlight" style="margin-top: 12px; display: none;"></div>
+        <div id="quickTips" class="tag" style="margin-top: 8px;">💡 试试: 恶心呕吐 | 胎动 | 便秘 | 伤口护理 | 产后抑郁</div>
+    </div>
+
+    <!-- 动态主体内容：孕期模块 / 产后模块 动态渲染 -->
+    <div id="dynamicContent"></div>
+
+    <div class="footer-note">
+        ✅ 内容依据《孕前和孕期保健指南》《产后保健服务指南》及中华医学会专家共识。<br>
+        ⚠️ 本工具仅供参考，异常情况请及时就医。
+    </div>
+</div>
+
+<script>
+    // ----------------------------- 权威知识库（符合国内指南）--------------------------------
+    // 孕期分孕周护理要点 (简化但保证科学性)
+    function getPrenatalCareByWeek(week) {
+        week = Math.min(42, Math.max(1, week));
+        if (week <= 12) return { title: "孕早期 · 关键发育期", tips: "✅ 继续补充叶酸0.4-0.8mg/日；✅ 少食多餐缓解孕吐；✅ 避免致畸因素；✅ 预约NT检查(11~13⁺⁶周)。" };
+        if (week <= 27) return { title: "孕中期 · 稳定成长期", tips: "✅ 增加优质蛋白及钙铁；✅ 唐筛/无创/OGTT(24-28周)；✅ 适度运动(散步/孕妇瑜伽)；✅ 注意补铁防贫血。" };
+        return { title: "孕晚期 · 分娩准备期", tips: "✅ 监测胎动(28周起)；✅ 控制体重增速；✅ 学习临产征兆；✅ 32周后胎心监护；✅ 左侧卧位，准备待产包。" };
+    }
+
+    // 常见不适缓解 + 分级就医提醒
+    const discomforts = [
+        { name: "恶心呕吐", home: "少食多餐，清淡饮食，姜茶/苏打饼干。", whenSeeDoc: "持续呕吐无法进食，体重下降(🟡建议就诊)" },
+        { name: "便秘", home: "高纤维果蔬+多饮水+散步，养成排便习惯。", whenSeeDoc: "严重腹胀、腹痛或便血(🟡就医)" },
+        { name: "水肿", home: "低盐饮食，抬高下肢，左侧卧位。", whenSeeDoc: "突发严重水肿+血压升高/头痛(🟠24h内)" },
+        { name: "腰背痛", home: "正确坐姿，孕妇枕，温和拉伸。", whenSeeDoc: "剧痛或伴下肢麻木(🟡就医)" },
+        { name: "疲劳嗜睡", home: "保证睡眠，小憩15-30分钟，均衡营养。", whenSeeDoc: "极度乏力伴头晕/贫血(🟡查血)" }
+    ];
+
+    // 高危信号预警 (五色预警)
+    const redAlerts = ["剧烈腹痛无法缓解", "阴道大量出血(超过月经量)", "破水(羊水流出)", "剧烈头痛+视力模糊", "抽搐/意识不清"];
+    const orangeAlerts = ["胎动突然显著减少或过度频繁", "持续性头痛且休息不缓解", "严重水肿+血压≥140/90", "阴道少量出血伴腹痛"];
+    const yellowAlerts = ["轻微腹痛休息后好转", "轻度血压升高但无其他症状", "下肢轻微水肿", "头痛但无其他异常"];
+
+    // 产后阶段恢复指南 (按天数)
+    function getPostpartumGuide(days) {
+        days = Math.min(60, Math.max(0, days));
+        if (days <= 7) return "🕊️ 产后第1周：充分休息，观察恶露(鲜红→暗红)，尽早哺乳促进宫缩，会阴/腹部伤口保持干燥，下床轻微活动。";
+        if (days <= 28) return "🌸 产后2~4周：逐渐增加活动量，加强营养(红肉/蛋奶)，注意预防堵奶，伤口持续清洁，凯格尔运动初尝试。";
+        if (days <= 42) return "🌿 产后5~6周：子宫基本恢复，恶露应干净，逐步增加盆底训练，准备产后42天复查。";
+        return "✨ 产后42天后：进入康复黄金期，建议盆底康复评估、腹直肌修复训练，科学恢复运动。";
+    }
+
+    // 母乳喂养要点
+    const breastFeedTips = "🍼 开奶：产后1小时内让宝宝吸吮；正确含接（下巴贴乳房）；按需哺乳（每天8-12次）；涨奶可温敷+轻柔按摩后排空；乳头皲裂可用羊脂膏；乳腺炎（红肿热痛伴发热）立即就医。";
+    // 伤口护理顺/剖
+    const woundCare = "🩹 顺产伤口：每日温水冲洗外阴，排便后碘伏消毒，避免久坐。一般2-3周愈合。\n🩺 剖宫产：保持敷料干燥，术后1周避免沾水，不提重物，6周内避免腹压。若红肿渗液发热需及时就医。";
+    // 新生儿基础护理
+    const newbornCare = "👶 脐带护理：75%酒精由内向外消毒，保持干燥；黄疸监测：若全身黄染或嗜睡拒奶就医；睡眠安全：仰卧位，无枕头，无软被；每日测腋温36.5-37.5℃；大小便观察：胎便2-3天排尽，尿量每日6次以上。";
+
+    // 情绪自查 (简易EPDS核心5项)
+    function getEmotionChecklist() { return "产后情绪自查：请回想过去7天，是否有：1) 无法开心 2) 过分自责 3) 焦虑担心 4) 失眠早醒 5) 自伤念头。若有≥2项明显且持续超过2周，或总分(EPDS)≥13分，建议心理科就诊。内置自测表如下↓"; }
+
+    // ========================= 胎动记录器 (localStorage) =========================
+    let fetalRecords = []; // { date, count, method }
+    function loadFetalRecords() {
+        const stored = localStorage.getItem("fetal_movement_records");
+        if(stored) fetalRecords = JSON.parse(stored);
+        else fetalRecords = [];
+    }
+    function saveFetalRecords() {
+        localStorage.setItem("fetal_movement_records", JSON.stringify(fetalRecords.slice(-20)));
+    }
+    function addFetalRecord(count, method="2小时计数") {
+        const today = new Date().toLocaleDateString('zh-CN');
+        fetalRecords.unshift({ date: today, count: count, method: method, timestamp: Date.now() });
+        saveFetalRecords();
+        renderFetalMonitor(); // 刷新胎动界面
+    }
+    // 胎动UI渲染 (放在孕期内容中)
+    function renderFetalMonitor() {
+        const container = document.getElementById("fetalMonitorContainer");
+        if(!container) return;
+        if(fetalRecords.length === 0) {
+            container.innerHTML = `<div class="record-item">暂无记录，请开始监测胎动~</div>`;
+        } else {
+            let html = `<div><strong>📊 最近记录</strong></div>`;
+            fetalRecords.slice(0,7).forEach(rec => {
+                let warn = (rec.count < 10 && rec.method.includes("2小时")) ? "⚠️ 胎动偏少" : "";
+                html += `<div class="record-item flex-between"><span>${rec.date} ${rec.method}: ${rec.count}次</span><span style="color:${warn?'#e1635c':'#2c6b2f'}">${warn}</span></div>`;
+            });
+            if(fetalRecords[0] && fetalRecords[0].count < 10 && fetalRecords[0].method.includes("2小时")) {
+                html += `<div class="alert-box" style="margin-top:8px">🔔 最近一次胎动＜10次/2小时，请再次监测或及时就医(🟠橙色预警)。</div>`;
+            }
+            container.innerHTML = html;
+        }
+        // 监测指导
+        const guideDiv = document.getElementById("fetalGuide");
+        if(guideDiv) guideDiv.innerHTML = `<div class="tag">📖 监测方法：每天早中晚各数1小时（3次×4=12小时胎动），正常≥30次；或固定2小时计数≥10次。连续胎动5分钟内只算1次。</div>`;
+    }
+
+    // 快速查询映射
+    const quickSearchMap = {
+        "胎动减少": "⚠️ 胎动2小时<10次或减少50%以上：🟠橙色预警，立即去医院评估。",
+        "胎动": "正常胎动每小时3-5次，12小时≥30次。若异常频繁或减少立即就医。",
+        "恶心呕吐": "居家：少食多餐+姜茶。🟡若呕吐无法进食，尿少，需就医补液。",
+        "便秘": "多吃膳食纤维、多喝水。🟡严重腹胀或肛裂需就医。",
+        "水肿": "抬高下肢+控盐，若突发全身水肿伴头痛为🟠子痫前期征兆，速就医。",
+        "破水": "🔴红色预警！立即平躺垫高臀部，前往医院。",
+        "见红": "少量血丝可待产，若超过月经量🔴急诊。",
+        "涨奶": "热敷+勤哺乳+冷敷卷心菜叶。若发热乳房红肿→乳腺炎🟡就医。",
+        "产后情绪": "爱丁堡量表自评，得分≥13分建议心理科；严重消极念头🔴立即求助。",
+        "伤口感染": "红肿流脓发热🔴立即就医。"
+    };
+    function quickSearch(query) {
+        if(!query) return null;
+        const lowerQ = query.toLowerCase();
+        for(let key in quickSearchMap) {
+            if(lowerQ.includes(key.toLowerCase())) return quickSearchMap[key];
+        }
+        return "💡 未找到精准匹配，请咨询医生或查看对应模块。常见关键词：胎动、破水、涨奶、产后情绪。";
+    }
+
+    // 异常分级提醒全局
+    function getGradedAlertCard() {
+        return `<div class="alert-box">
+                    <div class="alert-level">🚨 异常情况分级就医提醒</div>
+                    <div>🔴 红色(立即就医)：${redAlerts.join("；")}</div>
+                    <div>🟠 橙色(24h内就医)：${orangeAlerts.join("；")}</div>
+                    <div>🟡 黄色(近期门诊)：${yellowAlerts.join("；")}</div>
+                    <div class="tag" style="margin-top:8px">⚠️ 任何不适均优先咨询产科医生</div>
+                </div>`;
+    }
+
+    // 孕期不适列表组件
+    function renderDiscomfortList() {
+        let html = `<div class="card-header">🤒 常见不适居家缓解</div>`;
+        discomforts.forEach(d => {
+            html += `<div style="margin-bottom: 12px;"><strong>${d.name}</strong><br>🏠 ${d.home}<br><span style="font-size:0.8rem; color:#c96f0e;">📌 ${d.whenSeeDoc}</span></div><div class="divider"></div>`;
+        });
+        return html;
+    }
+
+    // 产后伤口/母乳/新生儿模块
+    function renderPostpartumCareModules() {
+        return `<div class="card"><div class="card-header">🍼 母乳喂养居家护理</div><p>${breastFeedTips}</p></div>
+                <div class="card"><div class="card-header">🩺 伤口护理(顺产/剖宫产)</div><p style="white-space: pre-line;">${woundCare}</p></div>
+                <div class="card"><div class="card-header">👼 新生儿居家护理基础</div><p>${newbornCare}</p></div>
+                <div class="card" id="postpartumEmotionCard"><div class="card-header">💚 产后情绪自查</div><p>${getEmotionChecklist()}</p>
+                <div id="epdsQuickTest"><div class="tag">简易情绪自测(最近7天):</div>
+                <div class="question-option">1. 感到开心或情绪愉悦: <select id="q1"><option value="0">一直开心</option><option value="1">偶尔不开心</option><option value="2">经常不开心</option><option value="3">完全不开心</option></select></div>
+                <div class="question-option">2. 无缘由焦虑或恐慌: <select id="q2"><option value="0">无</option><option value="1">轻度</option><option value="2">中度</option><option value="3">严重</option></select></div>
+                <div class="question-option">3. 自责或内疚感: <select id="q3"><option value="0">无</option><option value="1">有时</option><option value="2">经常</option><option value="3">总是</option></select></div>
+                <div class="question-option">4. 失眠或早醒: <select id="q4"><option value="0">无</option><option value="1">偶尔</option><option value="2">经常</option><option value="3">每晚</option></select></div>
+                <div class="question-option">5. 伤害自己或宝宝的念头: <select id="q5"><option value="0">从来没有</option><option value="1">很少</option><option value="2">有时</option><option value="3">频繁</option></select></div>
+                <button id="epdsScoreBtn">📋 查看情绪评分建议</button>
+                <div id="epdsResult" class="highlight" style="margin-top:10px;"></div>
+                </div></div>`;
+    }
+
+    // 全局渲染主体
+    let currentMode = "pregnancy"; // pregnancy or postpartum
+    let currentWeek = 28;
+    let currentDay = 3; // 产后天数默认
+
+    function renderMainContent() {
+        const dynamicDiv = document.getElementById("dynamicContent");
+        if(currentMode === "pregnancy") {
+            const care = getPrenatalCareByWeek(currentWeek);
+            let html = `
+                <div class="card">
+                    <div class="card-header">📋 今日个性化护理方案 · 孕${currentWeek}周</div>
+                    <div><strong>${care.title}</strong><br>${care.tips}</div>
+                    <div class="highlight">✅ 本周产检提醒：${currentWeek>=11&&currentWeek<=13?"NT筛查":(currentWeek>=24&&currentWeek<=28?"OGTT糖耐量检查":(currentWeek>=32?"胎心监护/常规产检":"按医嘱定期产检"))}</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">🤰 分孕周居家护理要点</div>
+                    <p>✔️ 孕早期:补充叶酸,慎用药<br>✔️ 孕中期:补钙铁+DHA,预防贫血<br>✔️ 孕晚期:学习临产征兆,监测血压血糖</p>
+                </div>
+                <div class="card" id="discomfortCard">${renderDiscomfortList()}</div>
+                <div class="card">
+                    <div class="card-header">📊 居家胎动监测记录</div>
+                    <div id="fetalMonitorContainer"></div>
+                    <div id="fetalGuide"></div>
+                    <div class="flex-between" style="margin-top: 12px;">
+                        <input type="number" id="fetalCountInput" placeholder="胎动次数" style="width:100px; padding:8px; border-radius:40px; border:1px solid #ccc;">
+                        <select id="fetalMethod"><option>2小时计数法</option><option>1小时计数法</option></select>
+                        <button id="addFetalBtn">➕ 记录本次</button>
+                    </div>
+                    <div class="tag">⭐ 正常标准：2小时内≥10次；或1小时≥3-5次。若低于标准，间隔2小时复测，仍少则就医。</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">⚠️ 高危信号预警提示</div>
+                    ${getGradedAlertCard()}
+                </div>
+            `;
+            dynamicDiv.innerHTML = html;
+            // 绑定胎动记录事件
+            const addBtn = document.getElementById("addFetalBtn");
+            if(addBtn) {
+                addBtn.onclick = () => {
+                    const countInput = document.getElementById("fetalCountInput");
+                    let count = parseInt(countInput.value);
+                    if(isNaN(count) || count<0) { alert("请输入有效次数"); return; }
+                    const method = document.getElementById("fetalMethod").value;
+                    addFetalRecord(count, method);
+                    countInput.value = "";
+                };
+            }
+            renderFetalMonitor();
+        } 
+        else { // 产后模式
+            const guideText = getPostpartumGuide(currentDay);
+            let html = `
+                <div class="card">
+                    <div class="card-header">📅 产后${currentDay}天 · 恢复指南</div>
+                    <p>${guideText}</p>
+                    <div class="tag">✅ 42天内禁止盆浴、避免重体力劳动，注意产后复查。</div>
+                </div>
+                <div class="card"><div class="card-header">🍼 母乳喂养居家护理</div><p>${breastFeedTips}</p></div>
+                <div class="card"><div class="card-header">🩺 伤口护理(顺产/剖宫产)</div><p style="white-space: pre-line;">${woundCare}</p></div>
+                <div class="card"><div class="card-header">👼 新生儿居家护理基础</div><p>${newbornCare}</p></div>
+                <div class="card" id="postpartumEmotionCard"><div class="card-header">💚 产后情绪自查(集成EPDS快速筛查)</div><p>${getEmotionChecklist()}</p>
+                <div><div class="tag">简易自测(分值0-3,五项总分≥9建议警惕,≥13需就诊)</div>
+                <div class="question-option">1. 难以开心/对事物没兴趣: <select id="q1"><option value="0">0-完全正常</option><option value="1">1-偶尔</option><option value="2">2-经常</option><option value="3">3-总是</option></select></div>
+                <div class="question-option">2. 焦虑或莫名紧张: <select id="q2"><option value="0">0-无</option><option value="1">1-轻度</option><option value="2">2-中度</option><option value="3">3-严重</option></select></div>
+                <div class="question-option">3. 自责/内疚/无价值感: <select id="q3"><option value="0">0-无</option><option value="1">1-有时</option><option value="2">2-经常</option><option value="3">3-总是</option></select></div>
+                <div class="question-option">4. 睡眠障碍(难以入睡/早醒): <select id="q4"><option value="0">0-无</option><option value="1">1-偶尔</option><option value="2">2-经常</option><option value="3">3-几乎每晚</option></select></div>
+                <div class="question-option">5. 出现自伤或伤害宝宝念头: <select id="q5"><option value="0">0-从未</option><option value="1">1-很少</option><option value="2">2-有时</option><option value="3">3-频繁</option></select></div>
+                <button id="postEmotionScoreBtn">🌸 情绪评估</button>
+                <div id="epdsResult" class="highlight" style="margin-top:12px;"></div>
+                </div></div>
+                <div class="card"><div class="card-header">⚠️ 产后异常分级预警</div>
+                <div class="alert-box">🔴 红色(立即就医): 产后大出血(1小时内湿透卫生巾)、严重腹痛、呼吸困难、高热≥39℃。<br>🟠 橙色(尽快): 伤口红肿流脓、乳房红肿发热、情绪极度低落。<br>🟡 黄色: 恶露异味、会阴轻度疼痛、便秘。</div>
+                </div>
+            `;
+            dynamicDiv.innerHTML = html;
+            // 绑定情绪按钮
+            const emoBtn = document.getElementById("postEmotionScoreBtn");
+            if(emoBtn) {
+                emoBtn.onclick = () => {
+                    let total = 0;
+                    for(let i=1;i<=5;i++) {
+                        let sel = document.getElementById(`q${i}`);
+                        if(sel) total += parseInt(sel.value);
+                    }
+                    let advice = `总分: ${total}。`;
+                    if(total>=13) advice += "🔴 提示可能存在产后抑郁，建议立即寻求心理医生或精神科帮助。";
+                    else if(total>=9) advice += "🟡 情绪状态需要关注，多与家人沟通，可拨打心理援助热线。";
+                    else advice += "✅ 情绪状态尚可，继续关注自我照顾与支持。";
+                    document.getElementById("epdsResult").innerHTML = advice + "<br>📞 心理援助热线: 400-xxx-xxx (当地妇保院)";
+                };
+            }
+        }
+        // 快速查询绑定更新 (防止重复绑定，每次重新绑定)
+        attachSearchEvent();
+    }
+
+    function attachSearchEvent() {
+        const searchInput = document.getElementById("quickSearchInput");
+        const resultDiv = document.getElementById("searchResult");
+        if(searchInput && resultDiv) {
+            const handler = () => {
+                let query = searchInput.value.trim();
+                if(query === "") { resultDiv.style.display = "none"; return; }
+                let ans = quickSearch(query);
+                resultDiv.style.display = "block";
+                resultDiv.innerHTML = `<strong>🔎 查询结果：</strong><br>${ans || "请尝试其他关键词"}`;
+            };
+            searchInput.oninput = handler;
+        }
+    }
+
+    // 更新UI根据模式+周数/天数
+    function updateByMode() {
+        const weekDayInput = document.getElementById("weekOrDayInput");
+        const unitSpan = document.getElementById("unitText");
+        const label = document.getElementById("weekDayLabel");
+        if(currentMode === "pregnancy") {
+            label.innerText = "📅 当前孕周：";
+            unitSpan.innerText = "周";
+            weekDayInput.min = 1; weekDayInput.max = 42;
+            let val = parseInt(weekDayInput.value);
+            if(isNaN(val) || val<1) val=28;
+            currentWeek = Math.min(42, Math.max(1, val));
+            weekDayInput.value = currentWeek;
+            renderMainContent();
+        } else {
+            label.innerText = "📅 产后天数：";
+            unitSpan.innerText = "天";
+            weekDayInput.min = 0; weekDayInput.max = 60;
+            let val = parseInt(weekDayInput.value);
+            if(isNaN(val) || val<0) val=3;
+            currentDay = Math.min(60, Math.max(0, val));
+            weekDayInput.value = currentDay;
+            renderMainContent();
+        }
+    }
+
+    // 事件绑定
+    document.getElementById("modePregnancy").addEventListener("click", () => {
+        currentMode = "pregnancy";
+        document.getElementById("modePregnancy").classList.add("active");
+        document.getElementById("ModePostpartum").classList.remove("active");
+        updateByMode();
+    });
+    document.getElementById("ModePostpartum").addEventListener("click", () => {
+        currentMode = "postpartum";
+        document.getElementById("ModePostpartum").classList.add("active");
+        document.getElementById("modePregnancy").classList.remove("active");
+        updateByMode();
+    });
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+        const inputVal = parseInt(document.getElementById("weekOrDayInput").value);
+        if(currentMode === "pregnancy") {
+            currentWeek = Math.min(42, Math.max(1, inputVal));
+            document.getElementById("weekOrDayInput").value = currentWeek;
+        } else {
+            currentDay = Math.min(60, Math.max(0, inputVal));
+            document.getElementById("weekOrDayInput").value = currentDay;
+        }
+        renderMainContent();
+    });
+    // 初始化
+    loadFetalRecords();
+    updateByMode();
+    attachSearchEvent();
+</script>
+</body>
+</html>
